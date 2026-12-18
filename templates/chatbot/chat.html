@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}<div class="container my-4"><div class="row g-3">
+<div class="col-lg-3"><div class="panel"><a class="btn btn-farm w-100 mb-2" href="{% url 'chat' %}">New chat</a>
+{% for c in convs %}<div class="d-flex justify-content-between border-top py-1"><a href="{% url 'chat_open' c.pk %}" class="text-truncate">{{ c.title }}</a>
+<form method="post" action="{% url 'chat_delete' c.pk %}" onsubmit="return confirm('Delete this chat?')">{% csrf_token %}<button class="btn btn-sm text-danger" aria-label="Delete chat"><i class="bi bi-trash"></i></button></form></div>
+{% empty %}<div class="small text-muted">No earlier chats.</div>{% endfor %}</div></div>
+<div class="col-lg-9"><h2>Ask KrishiMitra</h2>
+<div id="chatbox" data-lang="{{ profile.language }}" data-conv="{{ conv.pk|default:'' }}">
+{% for m in chat_messages %}<div class="bubble {{ m.role }}">{{ m.text }}</div>{% empty %}<div class="empty">Ask anything about your crop, soil, water or pests.<br>Example: “Why are my cotton leaves turning yellow?”</div>{% endfor %}</div>
+<div class="my-2"><label class="small" for="analysis">Ask about an earlier photo report (optional)</label>
+<select id="analysis" class="form-select"><option value="">— none —</option>{% for a in analyses %}<option value="{{ a.pk }}" {% if analysis_id == a.pk|stringformat:"s" %}selected{% endif %}>{{ a.get_category_display }} · {{ a.crop_type }} · {{ a.created|date:"d M" }}</option>{% endfor %}</select></div>
+<form id="chatform" class="d-flex gap-2" data-url="{% url 'chat_send' %}" data-csrf="{{ csrf_token }}">
+<button type="button" id="mic" class="btn btn-wheat" aria-label="Speak your question"><i class="bi bi-mic-fill"></i></button>
+<input id="msg" class="form-control" maxlength="1000" placeholder="Type your question" autocomplete="off"><button class="btn btn-farm">Send</button></form>
+<div id="voicestatus" class="small text-muted mt-1" aria-live="polite"></div></div></div></div>{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/chat.js' %}"></script>{% endblock %}

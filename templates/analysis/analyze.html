@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}<div class="container my-4" style="max-width:680px"><div class="panel">
+<h2>Check photos</h2>
+<div class="notice mb-3">Take clear, close photos in daylight. Show the affected part and one wider photo. Up to 3 photos, 8 MB each.</div>
+<form method="post" enctype="multipart/form-data" id="analyzeform">{% csrf_token %}
+<div class="mb-3"><label class="form-label" for="category">What are you checking?</label>
+<select class="form-select" name="category" id="category" required>{% for v,n in categories %}<option value="{{ v }}" {% if post.category == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+<div class="mb-3"><label class="form-label" for="photos">Photos (use camera or choose files)</label>
+<input class="form-control" type="file" name="photos" id="photos" accept="image/*" multiple required></div>
+<div class="row"><div class="col-sm-6 mb-3"><label class="form-label" for="crop_type">Crop (e.g. cotton, wheat)</label><input class="form-control" name="crop_type" id="crop_type" maxlength="60" value="{{ post.crop_type }}"></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="crop_age">Crop age (if known)</label><input class="form-control" name="crop_age" id="crop_age" maxlength="40" placeholder="e.g. 35 days" value="{{ post.crop_age }}"></div></div>
+<div class="mb-3"><label class="form-label" for="description">What is the problem? (short)</label><textarea class="form-control" name="description" id="description" rows="3" maxlength="600">{{ post.description }}</textarea></div>
+<button class="btn btn-farm w-100 btn-lg">Analyse with AI</button></form></div></div>
+<div class="spinner-overlay" id="loading"><div class="spinner-border text-success" style="width:3rem;height:3rem"></div><p class="mt-3 fw-bold">The AI is studying your photos…<br><span class="fw-normal small">This can take up to a minute on slow internet.</span></p></div>
+{% endblock %}

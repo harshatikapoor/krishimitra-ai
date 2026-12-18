@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}<div class="container my-4"><h2>Weather</h2>
+<form class="d-flex flex-wrap gap-2 mb-3"><input class="form-control" style="max-width:320px" name="place" value="{{ place }}" placeholder="Village or town (default: your profile)">
+<button class="btn btn-farm">Show weather</button><button type="button" id="geo" class="btn btn-outline-secondary"><i class="bi bi-geo-alt"></i> Use my location</button></form>
+{% if error %}<div class="alert alert-warning">{{ error }}</div>{% elif cur %}
+<p class="text-muted">Forecast data from Open-Meteo for <b>{{ label }}</b>.</p>
+<div class="panel mb-3"><h4>Now</h4><div class="row text-center"><div class="col"><div class="fs-2">{{ cur.temperature_2m }}°C</div>Temperature</div><div class="col"><div class="fs-2">{{ cur.relative_humidity_2m }}%</div>Humidity</div><div class="col"><div class="fs-2">{{ cur.precipitation }} mm</div>Rain now</div><div class="col"><div class="fs-5 mt-2">{{ cur_text }}</div>Condition</div></div></div>
+{% for a in alerts %}<div class="notice mb-2"><b>Alert (from forecast numbers):</b> {{ a }}</div>{% endfor %}
+<div class="row g-2 my-2">{% for d in days %}<div class="col-6 col-md"><div class="panel p-2 text-center"><b>{{ d.date }}</b><br>{{ d.text }}<br>{{ d.min }}–{{ d.max }}°C<br>Rain {{ d.rain }} mm ({{ d.prob }}%)</div></div>{% endfor %}</div>
+<div class="panel mt-3"><h5>Farming tips</h5>
+{% if advice %}<p class="small text-muted">AI-generated suggestions based on the forecast above — not official advice.</p><ul>{% for t in advice %}{% if t.strip %}<li>{{ t }}</li>{% endif %}{% endfor %}</ul>
+{% else %}{% if advice_error %}<div class="alert alert-warning">{{ advice_error }}</div>{% endif %}
+<a class="btn btn-farm" href="?{% if place %}place={{ place|urlencode }}&{% endif %}advice=1">Get AI tips for this forecast</a>{% endif %}</div>{% endif %}
+</div>{% endblock %}

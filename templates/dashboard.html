@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}<div class="container my-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div><h2 class="mb-0">Namaste, {{ user.first_name|default:user.username }}</h2><span class="text-muted">{{ profile.place|default:"Add your location in Profile for local advice" }}</span></div>
+  <form method="post" action="{% url 'set_language' %}" class="d-flex gap-2">{% csrf_token %}
+    <select name="language" class="form-select" aria-label="Language">{% for c,n in languages %}<option value="{{ c }}" {% if c == profile.language %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    <button class="btn btn-outline-secondary">Set</button></form></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><a class="btn btn-farm w-100 py-3" href="{% url 'analyze' %}?category=crop"><i class="bi bi-camera"></i><br>Check crop / leaf</a></div>
+  <div class="col-6 col-md-3"><a class="btn btn-farm w-100 py-3" href="{% url 'analyze' %}?category=soil"><i class="bi bi-layers"></i><br>Check soil</a></div>
+  <div class="col-6 col-md-3"><a class="btn btn-farm w-100 py-3" href="{% url 'chat' %}"><i class="bi bi-chat-dots"></i><br>Ask AI</a></div>
+  <div class="col-6 col-md-3"><a class="btn btn-wheat w-100 py-3" href="{% url 'weather' %}"><i class="bi bi-cloud-sun"></i><br>Weather &amp; alerts</a></div>
+</div>
+<div class="panel"><div class="d-flex justify-content-between"><h4>Recent checks</h4><a href="{% url 'history' %}">See all</a></div>
+{% for a in recent %}<a class="d-block py-2 border-top text-decoration-none" href="{% url 'analysis_result' a.pk %}"><b>{{ a.get_category_display }}</b>{% if a.crop_type %} · {{ a.crop_type }}{% endif %} — {{ a.created|date:"d M Y" }}
+<div class="small text-muted">{% if a.error %}Needs retry{% else %}{{ a.result.possible_problem|truncatechars:90 }}{% endif %}</div></a>
+{% empty %}<div class="empty">No photo checks yet.<br><a class="btn btn-farm mt-2" href="{% url 'analyze' %}">Check your first photo</a></div>{% endfor %}</div>
+</div>{% endblock %}

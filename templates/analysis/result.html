@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}<div class="container my-4">
+<div class="d-flex justify-content-between flex-wrap gap-2"><h2>{{ a.get_category_display }} report</h2><span class="text-muted">{{ a.created|date:"d M Y, H:i" }}{% if a.crop_type %} · {{ a.crop_type }}{% endif %}</span></div>
+<div class="row g-2 my-2">{% for im in a.images.all %}<div class="col-4 col-md-2"><a href="{% url 'analysis_image' im.pk %}" target="_blank"><img class="thumb" src="{% url 'analysis_image' im.pk %}" alt="Uploaded photo {{ forloop.counter }}"></a></div>{% endfor %}</div>
+{% if a.error %}
+  <div class="alert alert-danger"><b>The AI analysis did not finish.</b><br>{{ a.error }}</div>
+  <form method="post" action="{% url 'analysis_retry' a.pk %}">{% csrf_token %}<button class="btn btn-farm">Try again</button></form>
+{% elif a.result %}
+  {% if not a.result.image_quality_ok %}<div class="alert alert-warning">The photo may be unclear. Please upload a closer, brighter photo for a better answer.</div>{% endif %}
+  <div class="result-problem my-3"><div class="small text-muted">Possible problem (not a confirmed diagnosis)</div>
+    <h3 class="mb-1">{{ a.result.possible_problem|default:"Could not identify a clear problem" }}</h3>
+    {% if a.result.severity %}<div><b>Severity:</b> {{ a.result.severity }}</div>{% endif %}
+    {% if a.result.confidence_explanation %}<div class="mt-1">{{ a.result.confidence_explanation }}</div>{% endif %}</div>
+  {% if a.result.expert_confirmation_required or a.result.needs_lab_testing %}<div class="notice mb-3">
+    {% if a.result.needs_lab_testing %}A <b>soil or lab test</b> is needed to be sure. {% endif %}{% if a.result.expert_confirmation_required %}Please have an <b>agricultural expert</b> confirm this before spending money on treatment. <a href="{% url 'experts' %}">Find expert help</a>{% endif %}</div>{% endif %}
+  <div class="row g-3">{% for title, items in sections %}<div class="col-md-6"><div class="panel h-100"><h5>{{ title }}</h5><ul class="mb-0">{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul></div></div>{% endfor %}</div>
+  <a class="btn btn-farm mt-4" href="{% url 'chat' %}?analysis={{ a.pk }}">Ask a follow-up question</a>
+{% endif %}
+<form class="d-inline" method="post" action="{% url 'analysis_delete' a.pk %}" onsubmit="return confirm('Delete this report and its photos?')">{% csrf_token %}<button class="btn btn-outline-danger mt-4 ms-2">Delete</button></form>
+</div>{% endblock %}

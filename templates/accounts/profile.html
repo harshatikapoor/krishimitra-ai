@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}<div class="container my-4" style="max-width:640px"><div class="panel">
+<h2>Profile &amp; settings</h2>
+<form method="post" novalidate>{% csrf_token %}
+{% for f in form %}<div class="mb-3"><label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+<button class="btn btn-farm">Save changes</button></form></div>
+<div class="panel mt-4"><h4>Your data</h4>
+<p class="small">Photos are shrunk to 1280 px and stored on this server's disk, visible only to you. When you analyse a photo it is sent to Google's Gemini API to get the answer. Chat messages and your village/district are also sent to Gemini to give local advice. Nothing else is shared.</p>
+<form method="post" action="{% url 'delete_account' %}" onsubmit="return confirm('Delete your account and ALL photos, reports and chats? This cannot be undone.')">{% csrf_token %}
+<button class="btn btn-outline-danger">Delete my account and all data</button></form></div></div>
+<script>document.querySelectorAll("form input,form select").forEach(e=>{if(e.type!=="hidden")e.classList.add(e.tagName==="SELECT"?"form-select":"form-control")})</script>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero"><div class="container">
+  <h1>Show your field. Understand the problem. Know what to do next.</h1>
+  <p class="mt-3">Upload a photo of your soil, leaves or crop. KrishiMitra AI explains what it can see, what it suspects, and what needs an expert — in Gujarati, Hindi or English.</p>
+  <a class="btn btn-wheat btn-lg mt-3" href="{% url 'register' %}">Start free</a>
+  <a class="btn btn-outline-light btn-lg mt-3 ms-2" href="{% url 'login' %}">Log in</a>
+</div></section>
+<section class="container my-5"><div class="row g-4">
+  <div class="col-md-4"><div class="field-row"><h4>Photo check</h4><p>Soil, crop leaves or the whole farm. Up to 3 photos per problem, taken with your phone camera.</p></div></div>
+  <div class="col-md-4"><div class="field-row"><h4>Ask in your language</h4><p>Type or speak your question. Answers come in Gujarati, Hindi or English, and you can ask about an earlier photo.</p></div></div>
+  <div class="col-md-4"><div class="field-row"><h4>Weather for your place</h4><p>Five-day forecast from Open-Meteo, with simple alerts for rain and heat.</p></div></div>
+  <div class="col-md-4"><div class="field-row"><h4>Your records</h4><p>Every check is saved. Compare photos of the same crop over time, or delete them any time.</p></div></div>
+  <div class="col-md-8"><div class="notice"><b>Honest by design.</b> A photo cannot tell exact soil pH, nutrient levels or every plant disease. KrishiMitra separates what is <i>visible</i>, what is <i>suspected</i> and what needs a <i>lab test or expert</i>. It never invents pesticide doses.</div></div>
+</div></section>
+{% endblock %}
